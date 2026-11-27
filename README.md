@@ -4,7 +4,24 @@ More Daily Active Users(DAU)? Only Daily Active Agent!
 
 **[English](README.md)** · [简体中文](README.zh-CN.md)
 
-An smartphone automation framework for local agents. It exposes UI perception, mirror-window control, and action verification through MCP.
+A smartphone automation framework for local agents. It exposes UI perception, mirror-window control, and action verification through MCP.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <figure>
+        <video src="https://github.com/user-attachments/assets/33abc60a-381a-40b7-960d-d1272a00a995" controls width="100%"></video>
+        <figcaption><em>Daily grocery through hema; 4min</em></figcaption>
+      </figure>
+    </td>
+    <td width="50%" align="center">
+      <figure>
+        <video src="https://github.com/user-attachments/assets/1c6040c8-0827-4456-8529-d1f6d6b66e46" controls width="100%"></video>
+        <figcaption><em>Coffee ordering through meituan; 4.5min</em></figcaption>
+      </figure>
+    </td>
+  </tr>
+</table>
 
 ## Architecture
 

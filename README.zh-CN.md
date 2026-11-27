@@ -6,6 +6,23 @@ More Daily Active Users(DAU)? Only Daily Active Agent!
 
 面向本地 Agent 的手机自动化操作框架，通过 MCP 提供界面感知、镜像操作与结果核验。
 
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <figure>
+        <video src="https://github.com/user-attachments/assets/33abc60a-381a-40b7-960d-d1272a00a995" controls width="100%"></video>
+        <figcaption><em>某马日常买菜; 4min</em></figcaption>
+      </figure>
+    </td>
+    <td width="50%" align="center">
+      <figure>
+        <video src="https://github.com/user-attachments/assets/1c6040c8-0827-4456-8529-d1f6d6b66e46" controls width="100%"></video>
+        <figcaption><em>某团点咖啡; 4.5min</em></figcaption>
+      </figure>
+    </td>
+  </tr>
+</table>
+
 ## 整体架构
 
 ![整体架构](assets/architecture.zh-CN.svg)
