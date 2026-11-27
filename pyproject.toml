@@ -1,0 +1,123 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "computer-phone-agent"
+version = "0.1.0"
+description = "Observe Android, act only through cua-driver and a real mirror window"
+readme = "README.md"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "src/phone_agent/perception/models/LICENSE-APACHE-2.0.txt"]
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "anyio>=4.5,<5",
+    "pydantic>=2.10,<3",
+    "PyYAML>=6,<7",
+    "Pillow>=10,<13",
+    "mcp>=1.12,<2",
+    "tomlkit>=0.13,<1",
+    "rapidocr==3.10.0",
+    # Monterey on Intel uses the last ONNX Runtime wheel line available for macOS 12.
+    "onnxruntime>=1.19.2,<1.20; sys_platform == 'darwin' and platform_machine == 'x86_64' and python_version < '3.13'",
+    "onnxruntime>=1.20,<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64' and python_version >= '3.13'",
+    "onnxruntime>=1.19.2,<2; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    # OpenCV 4.11 and newer wheels require macOS 13 or later on Intel.
+    "opencv-python-headless>=4.10.0.84,<4.11; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "opencv-python-headless>=4.11,<5; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+]
+
+[project.optional-dependencies]
+ocr = ["paddleocr>=3,<4", "paddlepaddle>=3,<4"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.9"]
+
+[project.scripts]
+phone-agent = "phone_agent.cli:main"
+
+[tool.uv]
+# ONNX Runtime publishes Intel macOS wheels through CPython 3.13.
+environments = ["sys_platform != 'darwin' or platform_machine != 'x86_64' or python_version < '3.14'"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/phone_agent"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "AGENTS.md",
+    "README.md",
+    "README.zh-CN.md",
+    "assets/architecture.zh-CN.svg",
+    "assets/architecture.en.svg",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "pyproject.toml",
+    "uv.lock",
+    "config.example.yaml",
+    "docs/architecture.md",
+    "docs/install.md",
+    "docs/project_status.md",
+    "scripts/check_architecture.py",
+    "scripts/install.sh",
+    "skills/computer-phone-agent",
+    "knowledge/Memory/apps/com.android.settings/ui.yaml",
+    "knowledge/Memory/apps/com.sankuai.meituan/knowledge.md",
+    "knowledge/Memory/apps/com.sankuai.meituan/ui.yaml",
+    "knowledge/Memory/apps/com.wudaokou.hippo/knowledge.md",
+    "knowledge/Memory/apps/com.wudaokou.hippo/ui.yaml",
+    "knowledge/Memory/skills/buy_meituan_takeout/SKILL.md",
+    "knowledge/Memory/skills/hema_grocery_agent/SKILL.md",
+    "knowledge/Memory/skills/open_app/SKILL.md",
+    "knowledge/Memory/skills/open_app/scripts/run.py",
+    "knowledge/Memory/skills/phone_ui_learning/SKILL.md",
+    "knowledge/Memory/skills/search_settings/SKILL.md",
+    "knowledge/Memory/skills/search_settings/scripts/run.py",
+    "src/phone_agent",
+    "tests/test_agent_onboarding.py",
+    "tests/test_agent_skill.py",
+    "tests/test_app_lifecycle.py",
+    "tests/test_application_read_timeout.py",
+    "tests/test_architecture.py",
+    "tests/test_cua_mcp.py",
+    "tests/test_cua_transport_errors.py",
+    "tests/test_doctor_native.py",
+    "tests/test_input_observation_reuse.py",
+    "tests/test_local_knowledge_tools.py",
+    "tests/test_m2c_verification.py",
+    "tests/test_mcp.py",
+    "tests/test_native_resources.py",
+    "tests/test_observation_reuse.py",
+    "tests/test_ocr_hint_reuse.py",
+    "tests/test_ocr_hints.py",
+    "tests/test_rapid_ocr.py",
+    "tests/test_runtime_config_reuse.py",
+    "tests/test_runtime_learning.py",
+    "tests/test_runtime_stage_extraction.py",
+    "tests/test_subprocess_stdin.py",
+    "tests/test_trial_state_api.py",
+    "tests/test_verification_session_handoff.py",
+    "tests/test_verification_shared_rules.py",
+    "tests/test_window_mapping_cache.py",
+    "tests/test_xml_parse_reuse.py",
+    "tests/scene_fakes.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+include = ["*.py", "*.pyi", "*.pyw"]
+target-version = "py311"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "W", "N", "F", "I"]
+preview = true
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 110

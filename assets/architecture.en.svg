@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1488" viewBox="0 0 1240 1488" role="img" aria-labelledby="title description">
+  <title id="title">Daily Active Agents architecture</title>
+  <desc id="description">The agent calls Runtime and knowledge tools through MCP. Runtime dispatches perception and mirror actions. Knowledge stores UI rules, device rules, and business skills. Both device paths connect to Android.</desc>
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+        fill: #1e293b;
+        font-size: 20px;
+      }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; }
+      .heading { font-size: 20px; font-weight: 600; fill: #0f172a; }
+      .rule { stroke: #e2e8f0; stroke-width: 1; }
+      .connector { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+      .label { font-size: 20px; fill: #475569; }
+      .code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 20px; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Connections retain the directions and labels of the README diagram. -->
+  <g>
+    <path class="connector" d="M 420 144 V 212"/>
+    <text class="label" x="436" y="184">MCP stdio</text>
+    <path class="connector" d="M 420 398 V 474"/>
+    <text class="label" x="436" y="442">Observation and action requests</text>
+    <path class="connector" d="M 1020 398 V 474"/>
+    <text class="label" x="1036" y="442">Knowledge I/O</text>
+    <path class="connector" d="M 802 552 H 838" marker-start="url(#arrow)"/>
+    <path class="connector" d="M 220 690 V 768"/>
+    <text class="label" x="236" y="736">Perception dispatch</text>
+    <path class="connector" d="M 620 690 V 768"/>
+    <text class="label" x="636" y="736">Action delivery</text>
+    <path class="connector" d="M 1020 690 V 768"/>
+    <text class="label" x="1036" y="736">Persist</text>
+    <path class="connector" d="M 220 974 V 1052"/>
+    <text class="label" x="236" y="1020">Collect as needed</text>
+    <path class="connector" d="M 620 974 V 1052"/>
+    <text class="label" x="636" y="1020">MCP stdio (default)</text>
+    <path class="connector" d="M 220 1344 V 1266"/>
+    <text class="label" x="236" y="1312">Read-only observations</text>
+    <path class="connector" d="M 620 1264 V 1342"/>
+    <text class="label" x="636" y="1312">scrcpy control protocol</text>
+  </g>
+
+  <g id="agent">
+    <rect class="box" x="40" y="40" width="1160" height="104" rx="8"/>
+    <text class="heading" x="62" y="77">Local agent</text>
+    <text x="62" y="118">Interpret intent and preferences · Plan app tasks · Read and save reusable knowledge</text>
+  </g>
+
+  <g id="mcp">
+    <rect class="box" x="40" y="214" width="1160" height="184" rx="8"/>
+    <text class="heading" x="62" y="251">MCP tools (thin FastMCP adapter)</text>
+    <path class="rule" d="M 40 270 H 1200"/>
+    <text class="code" x="62" y="302">start_session / stop / start_mirror / stop_mirror / open_app</text>
+    <text class="code" x="62" y="337">get_page_state / find_element / continue_observation / get_observation_image</text>
+    <text class="code" x="62" y="372">act / act_batch / query_knowledge / write_knowledge / prepare_knowledge_update</text>
+  </g>
+
+  <g id="runtime">
+    <rect class="box" x="40" y="476" width="760" height="214" rx="8"/>
+    <text class="heading" x="62" y="513">Runtime (shared action and observation pipeline)</text>
+    <path class="rule" d="M 40 532 H 800"/>
+    <text x="62" y="566">Manage sessions and the action queue · Check sources</text>
+    <text x="62" y="602">Choose locator and verification policies from app UI knowledge</text>
+    <text x="62" y="638">Reuse observations · Verify results · Archive observations and action receipts</text>
+    <text x="62" y="674">Full takeover and demonstrations (planned)</text>
+  </g>
+
+  <g id="knowledge">
+    <rect class="box" x="840" y="476" width="360" height="214" rx="8"/>
+    <text class="heading" x="862" y="513">Knowledge (schema and storage)</text>
+    <path class="rule" d="M 840 532 H 1200"/>
+    <text x="862" y="566">UI and device rules</text>
+    <text x="862" y="602">App business knowledge and skills</text>
+    <text x="862" y="638">Read and write knowledge</text>
+  </g>
+
+  <g id="perception" transform="translate(0 36)">
+    <rect class="box" x="40" y="734" width="360" height="204" rx="8"/>
+    <text class="heading" x="62" y="771">Perception cascade</text>
+    <path class="rule" d="M 40 790 H 400"/>
+    <text x="62" y="822">T0 UI tree · T1 OCR · T4 cache</text>
+    <text x="62" y="856">Policy order per page and element</text>
+    <text x="62" y="890">[T2] Optional vision (planned)</text>
+    <text x="62" y="924">Agent vision when needed</text>
+  </g>
+
+  <g id="actions" transform="translate(0 36)">
+    <rect class="box" x="440" y="734" width="360" height="204" rx="8"/>
+    <text class="heading" x="462" y="771">Mirror action execution</text>
+    <path class="rule" d="M 440 790 H 800"/>
+    <text x="462" y="822">Click jitter and coordinate mapping</text>
+    <text x="462" y="856">Bind window and deliver input</text>
+    <text x="462" y="890">Taps, swipes, keys, and text input</text>
+    <text x="462" y="924">Application reuses MCP connection</text>
+  </g>
+
+  <g id="knowledge-directory" transform="translate(0 36)">
+    <rect class="box" x="840" y="734" width="360" height="390" rx="8"/>
+    <text class="heading" x="862" y="771">Knowledge directory</text>
+    <path class="rule" d="M 840 790 H 1200"/>
+    <text x="862" y="822">knowledge/</text>
+    <text x="862" y="856">Memory/  authoritative knowledge</text>
+    <text class="code" x="878" y="890">apps/&lt;app_id&gt;/ui.yaml</text>
+    <text class="code" x="878" y="924">apps/&lt;app_id&gt;/knowledge.md</text>
+    <text class="code" x="878" y="958">devices/&lt;device_id&gt;.yaml</text>
+    <text class="code" x="878" y="992">skills/</text>
+    <text x="862" y="1030">Evidence/  records &amp; candidates</text>
+    <text class="code" x="878" y="1064">sessions/&lt;session_id&gt;/</text>
+    <text class="code" x="878" y="1098">pending/</text>
+  </g>
+
+  <g id="observation-dependencies" transform="translate(0 36)">
+    <rect class="box" x="40" y="1018" width="360" height="210" rx="8"/>
+    <text class="heading" x="62" y="1055">Observation dependencies</text>
+    <path class="rule" d="M 40 1074 H 400"/>
+    <text x="62" y="1110">ADB / read-only RPC for UI trees</text>
+    <text x="62" y="1146">ADB screenshots → RapidOCR</text>
+  </g>
+
+  <g id="interaction-dependencies" transform="translate(0 36)">
+    <rect class="box" x="440" y="1018" width="360" height="210" rx="8"/>
+    <text class="heading" x="462" y="1055">Interaction dependencies</text>
+    <path class="rule" d="M 440 1074 H 800"/>
+    <text x="462" y="1110">cua-driver MCP server</text>
+    <path class="connector" d="M 620 1122 V 1150"/>
+    <text x="462" y="1180">scrcpy mirror window</text>
+    <text x="462" y="1214">Rendering and background input</text>
+  </g>
+
+  <g id="device" transform="translate(0 36)">
+    <rect class="box" x="40" y="1308" width="760" height="104" rx="8"/>
+    <text class="heading" x="62" y="1345">Android device (configurable scrcpy input modes)</text>
+    <text x="62" y="1386">iOS support (planned) · Appium + WebDriverAgent</text>
+  </g>
+</svg>

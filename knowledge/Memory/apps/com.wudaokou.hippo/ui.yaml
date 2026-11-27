@@ -1,0 +1,776 @@
+schema_version: '1.0'
+app_id: com.wudaokou.hippo
+app_package: com.wudaokou.hippo
+pages:
+- page_id: home
+  detection:
+    key_elements:
+    - strategy: ocr
+      value: 肉禽
+      region:
+        left: 0.0
+        top: 0.18
+        right: 1.0
+        bottom: 0.5
+      relative_offset: null
+      text_match: contains
+    - strategy: ocr
+      value: 水产
+      region:
+        left: 0.0
+        top: 0.18
+        right: 1.0
+        bottom: 0.5
+      relative_offset: null
+      text_match: contains
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/home_page_titlebar_search_layout
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/home_page_recycler_view
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 0
+    minimum_anchors: 2
+  elements:
+  - element_id: search_field
+    description: 搜索输入区域；以顶部右侧搜索按钮的OCR框为锚点，向左偏移4个锚点宽度得到最终输入点。
+    locators:
+    - strategy: ocr
+      value: 搜索
+      region:
+        left: 0.8
+        top: 0.105
+        right: 1.0
+        bottom: 0.155
+      relative_offset:
+      - -4.0
+      - 0.0
+      text_match: exact
+    role: null
+    coordinate_learning: fixed
+    verification: null
+  - element_id: search_entry
+    description: 首页右侧搜索按钮；直接提交当前推荐词。编辑关键词需点击搜索输入区域。
+    locators:
+    - strategy: ocr
+      value: 搜索
+      region:
+        left: 0.8
+        top: 0.105
+        right: 1.0
+        bottom: 0.155
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: fixed
+    verification: null
+  - element_id: cart_tab
+    description: ''
+    locators:
+    - strategy: text
+      value: 购物车
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: fixed
+    verification: null
+  - element_id: home_popup_image
+    description: 首页活动弹窗图片；内容可变化。
+    locators:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/home_pop_image
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: home_popup_close
+    description: 首页活动弹窗的独立关闭按钮。
+    locators:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/home_pop_close
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: content_desc
+      value: 关闭弹窗
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: cart_list
+  detection:
+    key_elements:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/cart2_container_location
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/hm_cart2_recyclerview
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 管理
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 常买清单
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/cart_location_detail_view
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/hm_cart2_container_manage
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 5
+    minimum_anchors: 2
+  elements:
+  - element_id: home_tab
+    description: ''
+    locators:
+    - strategy: text
+      value: 首页
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: checkout
+    description: ''
+    locators:
+    - strategy: text
+      value: 结算
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: search_results
+  detection:
+    key_elements:
+    - strategy: ocr
+      value: 全国配
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 销量
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 反馈
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 顶部
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/search_filter_sales_sort
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/search_filter_sift_text
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: (?:全国配|销量|.{1,40}[×✕])
+    priority: 10
+    minimum_anchors: 2
+  elements:
+  - element_id: sales_sort
+    description: ''
+    locators:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/search_filter_sales_sort
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 销量
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: to_top
+    description: 滚动后浮动顶部按钮，返回搜索结果首屏
+    locators:
+    - strategy: ocr
+      value: 顶部
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: search_field
+    description: 搜索结果页顶部重新编辑关键词的入口
+    locators:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/search_edit_attrs_layout
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: fixed
+    verification: null
+  - element_id: cart_entry
+    description: 商品搜索结果页顶部购物车入口；商品数量角标可变化。
+    locators:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/search_cart_icon_layout
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: search_input
+  detection:
+    key_elements:
+    - strategy: ocr
+      value: 搜商品
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 搜索
+      region:
+        left: 0.8
+        top: 0.105
+        right: 1.0
+        bottom: 0.155
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 问一问
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/tab_search_goods
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/input_bar_search_btn
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 10
+    minimum_anchors: 2
+  elements:
+  - element_id: search_field
+    description: 搜索输入区域；以顶部右侧搜索按钮的OCR框为锚点，向左偏移4个锚点宽度得到最终输入点。
+    locators:
+    - strategy: ocr
+      value: 搜索
+      region:
+        left: 0.8
+        top: 0.105
+        right: 1.0
+        bottom: 0.155
+      relative_offset:
+      - -4.0
+      - 0.0
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/input_bar_edittext
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: fixed
+    verification:
+      method: page_policy
+      params:
+        region_ref: null
+  - element_id: product_search_tab
+    description: 顶部搜商品页签；实际输入区域使用独立search_field。
+    locators:
+    - strategy: ocr
+      value: 搜商品
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: submit_search
+    description: 页面顶部右侧搜索提交按钮；OCR定位限定顶部区域，排除键盘搜索键。
+    locators:
+    - strategy: ocr
+      value: 搜索
+      region:
+        left: 0.8
+        top: 0.105
+        right: 1.0
+        bottom: 0.155
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: fixed
+    verification: null
+  back_guard:
+    screen_width: 1240
+    screen_height: 2772
+    orientation: portrait
+    max_frame_probes: 1
+    semantic_fallback: true
+    ignored_regions:
+    - left: 0.0
+      top: 0.0
+      right: 1.0
+      bottom: 0.045
+    - left: 0.36
+      top: 0.055
+      right: 0.82
+      bottom: 0.09
+    - left: 0.125
+      top: 0.113
+      right: 0.14
+      bottom: 0.143
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: product_detail
+  detection:
+    key_elements:
+    - strategy: ocr
+      value: 单品购买
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 加入购物车
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 收藏
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 购物助手
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/icon_cart
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/tv_bottom_collection
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 20
+    minimum_anchors: 2
+  elements:
+  - element_id: add_to_cart
+    description: 单品购买的加入购物车按钮
+    locators:
+    - strategy: ocr
+      value: 加入购物车
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/ll_detail_add_cart
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: cart_recommendations
+  detection:
+    key_elements:
+    - strategy: ocr
+      value: 推荐搭配
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 去购物车结算
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 30
+    minimum_anchors: 2
+  elements:
+  - element_id: go_cart
+    description: ''
+    locators:
+    - strategy: ocr
+      value: 去购物车结算
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: continue_shopping
+    description: ''
+    locators:
+    - strategy: ocr
+      value: 再逛逛
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: checkout
+  detection:
+    key_elements:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/buy_title
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 提交订单
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: content_desc
+      value: 提交订单
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 确认订单
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 提交订单
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 20
+    minimum_anchors: 2
+  elements:
+  - element_id: submit_order
+    description: 核对实际商品、金额和配送信息后提交一次订单
+    locators:
+    - strategy: text
+      value: 提交订单
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: content_desc
+      value: 提交订单
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: submit_order
+    coordinate_learning: fixed
+    verification: null
+  - element_id: page_title
+    description: 结算页标题，供现场页面核对
+    locators:
+    - strategy: ocr
+      value: 确认订单
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: items_entry
+    description: 商品汇总行右侧明细入口，件数随本次结算变化
+    locators:
+    - strategy: text
+      value: ^共[0-9]+件\s*[〉>›]?$
+      region:
+        left: 0.7
+        top: 0.2
+        right: 1.0
+        bottom: 0.5
+      relative_offset: null
+      text_match: regex
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: close
+    description: 关闭确认订单页并返回购物车
+    locators:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/buy_back_icon
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: payment_password
+  detection:
+    key_elements:
+    - strategy: text
+      value: 请输入支付密码
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 忘记密码？
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 40
+    minimum_anchors: 2
+  elements:
+  - element_id: close_payment
+    description: 退出当前支付窗；已通过原生控件定位及cua-driver投递验证
+    locators:
+    - strategy: content_desc
+      value: 关闭
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification: null
+  interruption: null
+- page_id: payment_exit_confirmation
+  detection:
+    key_elements:
+    - strategy: text
+      value: 是否放弃本次付款？
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 继续付款
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 50
+    minimum_anchors: 2
+  elements:
+  - element_id: abandon_payment
+    description: 退出付款并返回订单；本次已验证
+    locators:
+    - strategy: text
+      value: 放弃
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification: null
+  interruption: null
+- page_id: order_pending_payment
+  detection:
+    key_elements:
+    - strategy: content_desc
+      value: 待支付
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 取消订单
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 40
+    minimum_anchors: 2
+  elements:
+  - element_id: cancel_order
+    description: 订单页可见入口；本次取消由用户处理，取消交互未实测
+    locators:
+    - strategy: text
+      value: 取消订单
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: continue_payment
+    description: 订单页可见的继续支付入口
+    locators:
+    - strategy: text
+      value: 继续支付
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification: null
+  interruption: null
+- page_id: checkout_items
+  detection:
+    key_elements:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/ultron_popup_close_button
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/ultron_popup_recycler_view
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: ^共[0-9]+件商品$
+    priority: 40
+    minimum_anchors: 2
+  elements:
+  - element_id: close
+    description: 确认订单商品清单关闭按钮；真实点击已验证返回checkout
+    locators:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/ultron_popup_close_button
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: items
+    description: 本次结算商品、规格与数量列表
+    locators:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/ultron_popup_recycler_view
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: product_options
+  detection:
+    key_elements:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/cart_ensure
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/item_buy_title
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: ^购买数量[（(][^）)]+[）)]$
+      region: null
+      relative_offset: null
+      text_match: regex
+    - strategy: text
+      value: 加入购物车
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: 购买数量[（(][^）)]+[）)]
+    priority: 45
+    minimum_anchors: 2
+  elements:
+  - element_id: add_to_cart
+    description: 规格面板底部确认加购按钮
+    locators:
+    - strategy: resource_id
+      value: com.wudaokou.hippo:id/cart_ensure
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 加入购物车
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null

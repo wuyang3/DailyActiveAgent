@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+*.bak_*
+*.superseded*
+knowledge/Evidence/
+knowledge/Memory/devices/
+artifacts/
+.tools/
+.DS_Store
+
+docs/backups/
+
+# Local machine configuration, runtime locks and build output
+/config.yaml
+/.codex/config.toml
+/.pi/mcp.json
+/.agents/skills/computer-phone-agent/
+knowledge/.knowledge.lock
+/build/
+/dist/
+.env
+.env.*
+!.env.example

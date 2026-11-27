@@ -1,0 +1,865 @@
+schema_version: '1.0'
+app_id: com.sankuai.meituan
+app_package: com.sankuai.meituan
+pages:
+- page_id: main_home
+  detection:
+    key_elements:
+    - strategy: resource_id
+      value: com.sankuai.meituan:id/address_twoLine_name
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.sankuai.meituan:id/search_button
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 小象超市
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 酒店民宿
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 0
+    minimum_anchors: 2
+  elements:
+  - element_id: cart_tab
+    description: 首页底部购物车入口，来自本轮实际控件树
+    locators:
+    - strategy: ocr
+      value: 购物车
+      region:
+        left: 0.6
+        top: 0.94
+        right: 0.82
+        bottom: 1.0
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: takeout_entry
+    description: 首页固定外卖频道入口，OCR区域覆盖第一行第一个图标文字
+    locators:
+    - strategy: ocr
+      value: 外卖
+      region:
+        left: 0.0
+        top: 0.12
+        right: 0.23
+        bottom: 0.25
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: main_cart
+  detection:
+    key_elements:
+    - strategy: text
+      value: 购物车
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 管理
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 20
+    minimum_anchors: 2
+  elements:
+  - element_id: claim_coupon
+    description: 购物车顶部免费领神券的领取按钮，实际截图及OCR
+    locators:
+    - strategy: ocr
+      value: 立即领取
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: home_tab
+    description: 购物车底部首页tab，来自313唯一content_desc首页
+    locators:
+    - strategy: content_desc
+      value: 首页
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: coupon_received
+  detection:
+    key_elements:
+    - strategy: ocr
+      value: 神券已到账
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 全部收下
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 100
+    minimum_anchors: 2
+  elements:
+  - element_id: accept_coupons
+    description: ''
+    locators:
+    - strategy: ocr
+      value: 全部收下
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: close
+    description: 神券已到账弹窗下方独立关闭叉；T1以全部收下文字为锚点，来自本次真实截图
+    locators:
+    - strategy: ocr
+      value: 全部收下
+      region: null
+      relative_offset:
+      - -0.006825797487958786
+      - 5.887533168518519
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification: null
+  interruption: null
+- page_id: takeout_home
+  detection:
+    key_elements:
+    - strategy: ocr
+      value: 自取
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 美食
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 20
+    minimum_anchors: 2
+  elements:
+  - element_id: search_field
+    description: 外卖首页搜索输入入口；使用右侧搜索文字为OCR锚点，内部偏移到输入区域
+    locators:
+    - strategy: ocr
+      value: 搜索
+      region:
+        left: 0.8
+        top: 0.13
+        right: 1.0
+        bottom: 0.2
+      relative_offset:
+      - -4.0
+      - 0.0
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: back
+    description: 外卖频道左上返回；按Runtime同ROI的首页OCR框校准
+    locators:
+    - strategy: ocr
+      value: 首页
+      region:
+        left: 0.34
+        top: 0.05
+        right: 0.49
+        bottom: 0.1
+      relative_offset:
+      - -3.1775799133261127
+      - 0.008831760119564193
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: takeout_home_header
+  interruption: null
+- page_id: search_input
+  detection:
+    key_elements:
+    - strategy: resource_id
+      value: com.sankuai.meituan:id/o5f
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: resource_id
+      value: com.sankuai.meituan:id/k43
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 历史搜索
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 猜你想搜
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 30
+    minimum_anchors: 2
+  elements:
+  - element_id: search_field
+    description: ''
+    locators:
+    - strategy: resource_id
+      value: com.sankuai.meituan:id/o5f
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification:
+      method: page_policy
+      params:
+        region_ref: null
+  - element_id: submit_search
+    description: ''
+    locators:
+    - strategy: resource_id
+      value: com.sankuai.meituan:id/k43
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: restaurant_menu
+  detection:
+    key_elements:
+    - strategy: text
+      value: 点菜
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 商家
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 30
+    minimum_anchors: 2
+  elements:
+  - element_id: menu_tab
+    description: 商家菜单的固定点菜页签
+    locators:
+    - strategy: ocr
+      value: 点菜
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: back
+    description: 商家页左上返回按钮；真实截图的预订T1锚点，独立back元素
+    locators:
+    - strategy: ocr
+      value: 预订
+      region:
+        left: 0.6
+        top: 0.04
+        right: 0.75
+        bottom: 0.12
+      relative_offset:
+      - -8.228482269391996
+      - -0.047179546435730406
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard:
+    screen_width: 1240
+    screen_height: 2772
+    orientation: portrait
+    max_frame_probes: 2
+    semantic_fallback: false
+    ignored_regions:
+    - left: 0.49193548387096775
+      top: 0.07575757575757576
+      right: 0.592741935483871
+      bottom: 0.10101010101010101
+    - left: 0.028225806451612902
+      top: 0.5429292929292929
+      right: 0.9758064516129032
+      bottom: 0.56998556998557
+    - left: 0.0
+      top: 0.0
+      right: 1.0
+      bottom: 0.04329004329004329
+    - left: 0.027419354838709678
+      top: 0.36507936507936506
+      right: 0.23387096774193547
+      bottom: 0.4574314574314574
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: checkout
+  detection:
+    key_elements:
+    - strategy: text
+      value: ^(?:外卖配送|立即配送)$
+      region: null
+      relative_offset: null
+      text_match: regex
+    - strategy: text
+      value: 立即支付
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 50
+    minimum_anchors: 2
+  elements:
+  - element_id: coupon_selector
+    description: ''
+    locators:
+    - strategy: text
+      value: 美团红包
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: submit_order
+    description: 核对餐品、默认配送信息和50元预算后，提交进入支付
+    locators:
+    - strategy: text
+      value: 立即支付
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: submit_order
+    coordinate_learning: fixed
+    verification: null
+  - element_id: close
+    description: 结算sheet右上角独立关闭叉；真实截图的外卖配送T1锚点
+    locators:
+    - strategy: ocr
+      value: 外卖配送
+      region:
+        left: 0.1
+        top: 0.1
+        right: 0.6
+        bottom: 0.21
+      relative_offset:
+      - 3.416882242389054
+      - -3.075931695678112
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: coupon_picker
+  detection:
+    key_elements:
+    - strategy: ocr
+      value: 美团红包
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 确认
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 100
+    minimum_anchors: 2
+  elements:
+  - element_id: confirm_coupon
+    description: ''
+    locators:
+    - strategy: ocr
+      value: 确认
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: search_results
+  detection:
+    key_elements:
+    - strategy: text
+      value: 综合排序
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 销量优先
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 40
+    minimum_anchors: 2
+  elements: []
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: meal_detail
+  detection:
+    key_elements:
+    - strategy: text
+      value: 商品描述
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 商品评价
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 40
+    minimum_anchors: 2
+  elements:
+  - element_id: add_to_cart
+    description: ''
+    locators:
+    - strategy: text
+      value: 加入购物车
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: go_checkout
+    description: ''
+    locators:
+    - strategy: text
+      value: 去结算
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: increase_quantity
+    description: 商品行匿名加减按钮，商品描述T1锚点，004真实native边界独立校准
+    locators:
+    - strategy: ocr
+      value: 商品描述
+      region:
+        left: 0.03
+        top: 0.55
+        right: 0.27
+        bottom: 0.62
+      relative_offset:
+      - 4.3990362309347075
+      - -7.099306412648884
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: decrease_quantity
+    description: 商品行匿名加减按钮，商品描述T1锚点，004真实native边界独立校准
+    locators:
+    - strategy: ocr
+      value: 商品描述
+      region:
+        left: 0.03
+        top: 0.55
+        right: 0.27
+        bottom: 0.62
+      relative_offset:
+      - 3.730596077296543
+      - -7.099306412648884
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: address_picker
+  detection:
+    key_elements:
+    - strategy: text
+      value: 选择收货地址
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: ×
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 120
+    minimum_anchors: 2
+  elements: []
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: coupon_center
+  detection:
+    key_elements:
+    - strategy: text
+      value: 返回
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 每日领券
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 每日领券
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: ocr
+      value: 神券天天膨
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 30
+    minimum_anchors: 2
+  elements:
+  - element_id: back
+    description: 领券中心左上返回；每日领券T1稳定锚点，原native返回位置独立校准
+    locators:
+    - strategy: ocr
+      value: 每日领券
+      region:
+        left: 0.0
+        top: 0.13
+        right: 0.3
+        bottom: 0.21
+      relative_offset:
+      - -0.5252882001866764
+      - -3.904507257448434
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: coupon_receipt
+  detection:
+    key_elements:
+    - strategy: content_desc
+      value: 关闭
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 每日领券
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 110
+    minimum_anchors: 2
+  elements:
+  - element_id: close
+    description: 领取结果弹窗的独立关闭按钮，来自209/211真实控件树
+    locators:
+    - strategy: content_desc
+      value: 关闭
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: fixed
+    verification: null
+  back_guard: null
+  verification: null
+  interruption: null
+- page_id: cutlery_settings
+  detection:
+    key_elements:
+    - strategy: text
+      value: 当前地址下单，是否需要餐具？
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 保存
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 80
+    minimum_anchors: 2
+  elements:
+  - element_id: require_cutlery
+    description: ''
+    locators:
+    - strategy: text
+      value: 需要餐具
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: no_cutlery
+    description: ''
+    locators:
+    - strategy: text
+      value: 无需餐具
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: save
+    description: ''
+    locators:
+    - strategy: text
+      value: 保存
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: close
+    description: ''
+    locators:
+    - strategy: content_desc
+      value: 关闭
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: T0
+    params: {}
+  interruption: null
+- page_id: delivery_picker
+  detection:
+    key_elements:
+    - strategy: text
+      value: 选择预计送达时间
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: content_desc
+      value: 关闭
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 120
+    minimum_anchors: 2
+  elements:
+  - element_id: close
+    description: ''
+    locators:
+    - strategy: content_desc
+      value: 关闭
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification:
+    method: page_policy
+    params:
+      region_ref: null
+  interruption: null
+- page_id: booking_exit_confirmation
+  detection:
+    key_elements:
+    - strategy: text
+      value: 继续预订
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: text
+      value: 确认退出
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 150
+    minimum_anchors: 2
+  elements:
+  - element_id: confirm_exit
+    description: ''
+    locators:
+    - strategy: text
+      value: 确认退出
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: continue_booking
+    description: ''
+    locators:
+    - strategy: text
+      value: 继续预订
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification: null
+  interruption: null
+- page_id: coupon_receipt_overlay
+  detection:
+    key_elements:
+    - strategy: text
+      value: 获得
+      region: null
+      relative_offset: null
+      text_match: exact
+    - strategy: content_desc
+      value: 关闭
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 200
+    minimum_anchors: 2
+  elements:
+  - element_id: close
+    description: 领取神券到账浮窗底部关闭；保留已领取优惠券。
+    locators:
+    - strategy: content_desc
+      value: 关闭
+      region: null
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification: null
+  interruption: overlay
+- page_id: meal_spec_panel
+  detection:
+    key_elements:
+    - strategy: text
+      value: 已选规格
+      region: null
+      relative_offset: null
+      text_match: contains
+    - strategy: text
+      value: 杯型
+      region: null
+      relative_offset: null
+      text_match: exact
+    title_pattern: null
+    priority: 0
+    minimum_anchors: 2
+  elements:
+  - element_id: close
+    description: ''
+    locators:
+    - strategy: ocr
+      value: X
+      region:
+        left: 0.44
+        top: 0.83
+        right: 0.56
+        bottom: 0.9
+      relative_offset: null
+      text_match: exact
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  - element_id: selected_spec
+    description: ''
+    locators:
+    - strategy: text
+      value: ^已选规格[：:]\s*\S
+      region: null
+      relative_offset: null
+      text_match: regex
+    role: null
+    coordinate_learning: 'off'
+    verification: null
+  back_guard: null
+  verification: null
+  interruption: overlay

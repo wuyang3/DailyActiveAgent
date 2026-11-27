@@ -1,0 +1,68 @@
+schema_version: '1.0'
+app_id: com.android.settings
+app_package: com.android.settings
+pages:
+- page_id: settings_home
+  detection:
+    key_elements:
+    - strategy: resource_id
+      value: com.android.settings:id/settings_homepage_container
+    - strategy: resource_id
+      value: com.android.settings:id/recycler_view
+    title_pattern: 设置
+    priority: 0
+  elements:
+  - element_id: apps
+    description: 设置首页的应用入口
+    locators:
+    - strategy: text
+      value: 应用
+    role: null
+  - element_id: search_entry
+    description: 设置搜索入口
+    locators:
+    - strategy: resource_id
+      value: com.android.settings:id/searchView
+    - strategy: content_desc
+      value: 搜索编辑框
+    role: null
+  - element_id: search_input
+    description: Observed settings search input
+    locators:
+    - strategy: resource_id
+      value: com.android.settings:id/search_src_text
+    role: input
+- page_id: settings_search
+  detection:
+    key_elements:
+    - strategy: resource_id
+      value: com.android.settings:id/searchView
+    - strategy: resource_id
+      value: com.android.settings:id/search_result_panel
+    title_pattern: null
+    priority: 10
+  elements:
+  - element_id: query
+    description: ''
+    locators:
+    - strategy: resource_id
+      value: com.android.settings:id/search_src_text
+    role: input
+  - element_id: cancel
+    description: ''
+    locators:
+    - strategy: text
+      value: 取消
+    role: null
+  - element_id: result_list
+    description: 实际搜索结果列表
+    locators:
+    - strategy: resource_id
+      value: com.android.settings:id/search_result_recycler_view
+    role: list
+  - element_id: result_title
+    description: 结果列表中的设置项标题，可匹配多个结果
+    locators:
+    - strategy: resource_id
+      value: android:id/title
+    role: text

@@ -1,0 +1,19 @@
+# 源码安装和 Android USB 授权见 docs/install.md。
+# serial 为 null 时选择当前唯一已授权设备；设备元信息通过 init-device 实际采集。
+knowledge_root: knowledge
+device:
+  serial: null
+  adb: adb
+  read_timeout_seconds: 5
+mirror:
+  executable: scrcpy
+  mouse_mode: sdk
+  keyboard_mode: sdk
+  # macOS 已验收组合启用此项，安装脚本在 Linux 首次创建配置时关闭。
+  macos_input_compat: true
+driver:
+  executable: cua-driver
+  transport: mcp
+perception:
+  ocr_enabled: true
+  ocr_backend: rapidocr

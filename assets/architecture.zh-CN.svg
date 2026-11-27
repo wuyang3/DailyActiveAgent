@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1452" viewBox="0 0 1240 1452" role="img" aria-labelledby="title description">
+  <title id="title">Daily Active Agents 整体架构</title>
+  <desc id="description">Agent 经 MCP 调用 Runtime 和知识层。Runtime 调度感知与镜像动作；知识层保存 UI、设备规则和业务知识。底部连接 Android 设备。</desc>
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+        fill: #1e293b;
+        font-size: 22px;
+      }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; }
+      .heading { font-size: 24px; font-weight: 600; fill: #0f172a; }
+      .rule { stroke: #e2e8f0; stroke-width: 1; }
+      .connector { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+      .label { font-size: 20px; fill: #475569; }
+      .code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 20px; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Connections retain the directions and labels of the README diagram. -->
+  <g>
+    <path class="connector" d="M 420 144 V 212"/>
+    <text class="label" x="436" y="184">MCP stdio</text>
+    <path class="connector" d="M 420 398 V 474"/>
+    <text class="label" x="436" y="442">观测与动作请求</text>
+    <path class="connector" d="M 1020 398 V 474"/>
+    <text class="label" x="1036" y="442">知识读写</text>
+    <path class="connector" d="M 802 552 H 838" marker-start="url(#arrow)"/>
+    <path class="connector" d="M 220 654 V 732"/>
+    <text class="label" x="236" y="700">感知调度</text>
+    <path class="connector" d="M 620 654 V 732"/>
+    <text class="label" x="636" y="700">动作投递</text>
+    <path class="connector" d="M 1020 654 V 732"/>
+    <text class="label" x="1036" y="700">持久化</text>
+    <path class="connector" d="M 220 938 V 1016"/>
+    <text class="label" x="236" y="984">按需采集</text>
+    <path class="connector" d="M 620 938 V 1016"/>
+    <text class="label" x="636" y="984">默认 MCP stdio</text>
+    <path class="connector" d="M 220 1308 V 1230"/>
+    <text class="label" x="236" y="1276">只读观测</text>
+    <path class="connector" d="M 620 1228 V 1306"/>
+    <text class="label" x="636" y="1276">scrcpy 控制协议</text>
+  </g>
+
+  <g id="agent">
+    <rect class="box" x="40" y="40" width="1160" height="104" rx="8"/>
+    <text class="heading" x="62" y="77">Agent 层（用户自有）</text>
+    <text x="62" y="118">意图理解、偏好与业务决策 · 根据观测编排 App 任务 · 读取和沉淀知识</text>
+  </g>
+
+  <g id="mcp">
+    <rect class="box" x="40" y="214" width="1160" height="184" rx="8"/>
+    <text class="heading" x="62" y="251">MCP 工具层（FastMCP 薄适配层）</text>
+    <path class="rule" d="M 40 270 H 1200"/>
+    <text class="code" x="62" y="302">start_session / stop / start_mirror / stop_mirror / open_app</text>
+    <text class="code" x="62" y="337">get_page_state / find_element / continue_observation / get_observation_image</text>
+    <text class="code" x="62" y="372">act / act_batch / query_knowledge / write_knowledge / prepare_knowledge_update</text>
+  </g>
+
+  <g id="runtime">
+    <rect class="box" x="40" y="476" width="760" height="178" rx="8"/>
+    <text class="heading" x="62" y="513">Runtime（统一动作与观测管道）</text>
+    <path class="rule" d="M 40 532 H 800"/>
+    <text x="62" y="566">会话与动作队列 · 来源检查 · 观测复用与结果核验</text>
+    <text x="62" y="602">从 App UI 知识选择定位和核验策略 · 归档观测与动作回执</text>
+    <text x="62" y="638">完整接管与示教（规划）</text>
+  </g>
+
+  <g id="knowledge">
+    <rect class="box" x="840" y="476" width="360" height="178" rx="8"/>
+    <text class="heading" x="862" y="513">知识层（Schema 与存储）</text>
+    <path class="rule" d="M 840 532 H 1200"/>
+    <text x="862" y="566">UI / 设备规则 · 业务 Skill</text>
+    <text x="862" y="602">知识读写</text>
+  </g>
+
+  <g id="perception">
+    <rect class="box" x="40" y="734" width="360" height="204" rx="8"/>
+    <text class="heading" x="62" y="771">感知级联</text>
+    <path class="rule" d="M 40 790 H 400"/>
+    <text x="62" y="822">T0 控件树 · T1 OCR · T4 坐标</text>
+    <text x="62" y="856">按页面和元素策略配置定位顺序</text>
+    <text x="62" y="890">[T2] 可选视觉后端（规划）</text>
+    <text x="62" y="924">常规层不足时交给 Agent 识图</text>
+  </g>
+
+  <g id="actions">
+    <rect class="box" x="440" y="734" width="360" height="204" rx="8"/>
+    <text class="heading" x="462" y="771">镜像动作执行</text>
+    <path class="rule" d="M 440 790 H 800"/>
+    <text x="462" y="822">点击随机化 · 坐标映射</text>
+    <text x="462" y="856">绑定镜像窗口 · 投递输入</text>
+    <text x="462" y="890">点击、滑动、按键、输入</text>
+    <text x="462" y="924">Application 复用驱动连接</text>
+  </g>
+
+  <g id="knowledge-directory">
+    <rect class="box" x="840" y="734" width="360" height="390" rx="8"/>
+    <text class="heading" x="862" y="771">知识目录</text>
+    <path class="rule" d="M 840 790 H 1200"/>
+    <text x="862" y="822">根目录 knowledge/</text>
+    <text x="862" y="856">Memory/ 权威知识</text>
+    <text class="code" x="878" y="890">apps/&lt;app_id&gt;/ui.yaml</text>
+    <text class="code" x="878" y="924">apps/&lt;app_id&gt;/knowledge.md</text>
+    <text class="code" x="878" y="958">devices/&lt;device_id&gt;.yaml</text>
+    <text class="code" x="878" y="992">skills/</text>
+    <text x="862" y="1030">Evidence/ 观测与候选</text>
+    <text class="code" x="878" y="1064">sessions/&lt;session_id&gt;/</text>
+    <text class="code" x="878" y="1098">pending/</text>
+  </g>
+
+  <g id="observation-dependencies">
+    <rect class="box" x="40" y="1018" width="360" height="210" rx="8"/>
+    <text class="heading" x="62" y="1055">观测依赖</text>
+    <path class="rule" d="M 40 1074 H 400"/>
+    <text x="62" y="1110">ADB／只读 RPC 获取控件树</text>
+    <text x="62" y="1146">ADB 截图 → RapidOCR</text>
+  </g>
+
+  <g id="interaction-dependencies">
+    <rect class="box" x="440" y="1018" width="360" height="210" rx="8"/>
+    <text class="heading" x="462" y="1055">交互依赖</text>
+    <path class="rule" d="M 440 1074 H 800"/>
+    <text x="462" y="1110">cua-driver MCP 服务</text>
+    <path class="connector" d="M 620 1122 V 1150"/>
+    <text x="462" y="1180">scrcpy 真实窗口</text>
+    <text x="462" y="1214">持续渲染 · 支持后台操作</text>
+  </g>
+
+  <g id="device">
+    <rect class="box" x="40" y="1308" width="760" height="104" rx="8"/>
+    <text class="heading" x="62" y="1345">Android 设备（scrcpy 输入模式可配置）</text>
+    <text x="62" y="1386">iOS 扩展（规划） Appium + WebDriverAgent</text>
+  </g>
+</svg>
