@@ -29,7 +29,7 @@ A smartphone automation framework for local agents. It exposes UI perception, mi
 
 ### Core design
 
-- **A single action path.** All clicks, swipes, key presses, and text input go through cua-driver to the scrcpy mirror window. No app APIs are used to perform actions; ADB is used only for read-only observations.
+- **A single action path.** All clicks, swipes, key presses, and text input go through cua-driver to the scrcpy mirror window. No app APIs are used to perform actions; ADB is used only for read-only observations. The scrcpy mirror and cua-driver support background operation without taking desktop focus.
 - **Tiered perception.** Collect data on demand and follow the configured order of T0 UI trees, T1 OCR, and T4 cached coordinates.
 - **Separate stores for UI and business knowledge.** Store UI rules in YAML and keep app workflows in business knowledge and skill documents.
 - **Verified knowledge reuse.** Save UI rules after a real action confirms the expected result, then reuse them in later tasks.
@@ -47,7 +47,7 @@ A smartphone automation framework for local agents. It exposes UI perception, mi
 | Physical device control on macOS | `uv`, Apple Command Line Tools, `adb`, scrcpy 5.0.1, and cua-driver 0.6.8 |
 | Core installation on Ubuntu 24.04 | `uv`. USB device reads also require `adb` and udev rules. |
 
-For a physical Android device, enable USB debugging and authorize the host. Mirror control on macOS also needs Accessibility and Screen Recording permissions. [Host dependencies and device authorization](docs/install.md)
+For a physical Android device, enable USB debugging and authorize the host. On macOS, grant CuaDriver Accessibility for input control and Screen Recording for scrcpy window screenshots used in coordinate mapping. [Host dependencies and device authorization](docs/install.md)
 
 Run the appropriate command from the repository root. The script installs the Python 3.11 dependencies from `uv.lock`, creates the local configuration on first run, and checks OCR and MCP connectivity. The macOS command also prepares the native components.
 

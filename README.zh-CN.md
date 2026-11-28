@@ -29,7 +29,7 @@ More Daily Active Users(DAU)? Only Daily Active Agent!
 
 ### 核心设计
 
-- **统一操作路径**。所有点击、滑动、按键和输入仅通过 cua-driver 操作 scrcpy 屏幕镜像，不调用 App 接口执行操作；ADB 仅用于只读观测。
+- **统一操作路径**。所有点击、滑动、按键和输入仅通过 cua-driver 操作 scrcpy 屏幕镜像，不调用 App 接口执行操作；ADB 仅用于只读观测。scrcpy 镜像与 cua-driver 支持后台运行，不抢占桌面焦点。
 - **层级感知**。按配置级联使用 T0 控件树、T1 OCR 和 T4 坐标缓存，按需采集。
 - **知识分层**。UI 规则以 YAML 保存，App 业务知识和 Skill 文档保存。
 - **验证后沉淀**。UI 候选经真实动作与结果核验后写回，供后续任务复用。
@@ -47,7 +47,7 @@ More Daily Active Users(DAU)? Only Daily Active Agent!
 | macOS 真机操作 | `uv`、Apple Command Line Tools、`adb`、scrcpy 5.0.1、cua-driver 0.6.8 |
 | Ubuntu 24.04 核心安装 | `uv`。读取 USB 设备另需 `adb` 和 udev 规则。 |
 
-真机使用需启用 Android USB 调试并确认连接授权。macOS 镜像操作还需辅助功能和屏幕录制权限。[主机依赖安装与设备授权](docs/install.md)
+真机使用需启用 Android USB 调试并确认连接授权。macOS 需为 CuaDriver 授予辅助功能权限以投递输入，以及屏幕录制权限以截取 scrcpy 窗口、校准坐标映射。[主机依赖安装与设备授权](docs/install.md)
 
 在仓库根目录运行对应命令。脚本按 `uv.lock` 安装 Python 3.11 项目依赖，首次生成本机配置，并验证 OCR 与 MCP 连通性。macOS 命令同时准备原生组件。
 

@@ -39,6 +39,8 @@ bash scripts/install.sh
 
 安装下文的官方 scrcpy 5.0.1 和 cua-driver 0.6.8 后，核对本机 `config.yaml` 的 `mirror` 中有 `macos_input_compat: true`、`mouse_mode: sdk` 和 `keyboard_mode: sdk`，复现已验收组合。用 `cua-driver permissions grant` 启动授权流程，在系统设置的「辅助功能」和「屏幕录制」中授权实际运行的 `CuaDriver.app`。权限更新后按系统提示重新启动该应用。Apple 芯片使用原生 arm64 终端和工具。当前上游文档的 macOS 14+ 要求适用于其现行发行版，项目在 Monterey 的记录使用以下固定版本。[上游授权流程](https://cua.ai/docs/cua-driver/quickstart) · [项目实测](project_status.md#平台证据)
 
+辅助功能权限用于投递鼠标与键盘输入；屏幕录制权限用于截取 scrcpy 窗口。项目在镜像启动和映射条件变化时通过窗口截图测量画布尺寸；固定版本 cua-driver 0.6.8 的坐标点击路径也通过窗口截图计算 Retina 缩放比例。手机页面感知所用截图通过 ADB 获取。
+
 ## Ubuntu 24.04
 
 先完成核心安装，运行依赖、离线 OCR 和 stdio MCP 都可以在无桌面、无手机的环境检查。
